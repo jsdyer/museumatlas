@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-import re
+from xml.etree import ElementTree as ET
 import shutil
 import sys
 import tempfile
@@ -51,42 +51,38 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
-    def test_common_pages_are_opt_in_and_preserve_root_search_title_and_stats(self):
-        self.edit(id="example", url="/example/", source="https://github.com/jsdyer/example")
+    def test_regional_pages_are_static_and_sitemap_has_only_built_routes(self):
         build(self.root)
-        route = self.root / "dist/remove-duplicate-cities/index.html"
-        self.assertFalse(route.exists())
-        entry = self.root / "web/index.html"
-        entry.write_text(re.sub(r"<title>.*?</title>", "<title>Custom search title · CoolCode</title>",
-                                entry.read_text(), count=1, flags=re.S))
-        shutil.copytree(ROOT / "examples/common-pages", self.root / "common-pages")
-        build(self.root)
-        root = (self.root / "dist/index.html").read_text()
-        self.assertIn("<title>Custom search title · CoolCode</title>", root)
-        self.assertIn('href="./remove-duplicate-cities/"', root)
-        self.assertIn('rel="canonical" href="https://coolcode.ca/example/"', root)
-        page = route.read_text()
-        self.assertIn("<title>Remove duplicate cities from a list · CoolCode</title>", page)
-        self.assertIn('rel="canonical" href="https://coolcode.ca/example/remove-duplicate-cities/"', page)
-        self.assertIn('src="../app.mjs"', page)
-        self.assertIn('data-tool-id="example"', page)
-        self.assertEqual(page.count('data-coolcode-commitments'), 1)
-        self.assertIn('src="/assets/tool-metrics.js"', page)
-        self.assertIn("Vancouver\nHalifax\nCharlottetown</textarea>", page)
+        dist = self.root / "dist"
+        status = json.loads((dist / "data/status.json").read_text())
+        self.assertEqual(status["regions"], 13)
+        self.assertGreaterEqual(status["institutions"], 1800)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        sitemap = ET.parse(dist / "sitemap.xml")
+        urls = [node.text for node in sitemap.findall("s:url/s:loc", ns)]
+        self.assertEqual(len(urls), 2 + status["regions"] + status["checked_links"])
+        for url in urls:
+            route = url.removeprefix("https://coolcode.ca/museumatlas/")
+            page = (dist / route / "index.html").read_text()
+            self.assertIn(f'rel="canonical" href="{url}"', page)
+        region = (dist / "collections/nunavut/index.html").read_text()
+        self.assertIn("Nunatta Sunakkutaangit Museum", region)
+        self.assertIn("7 institutions", region)
+        self.assertIn("../../?region=NU#search-form", region)
 
-    def test_rejects_invalid_common_page_paths_and_collisions(self):
-        directory = self.root / "common-pages"
-        directory.mkdir()
-        manifest = directory / "manifest.json"
-        for slug in ("../escape", "/absolute", "a/b", "x?name=1", ""):
-            with self.subTest(slug=slug):
-                manifest.write_text(json.dumps([{"slug": slug, "title": "T", "description": "D"}]))
-                with self.assertRaises(ValueError):
-                    build(self.root)
-        manifest.write_text('[{"slug":"data","title":"Data","description":"Some data"}]')
-        (self.root / "web/data").mkdir()
-        with self.assertRaisesRegex(ValueError, "collides"):
-            build(self.root)
+    def test_a_new_reviewed_link_generates_a_page_outside_the_featured_set(self):
+        settings_path = self.root / "web/settings.json"
+        settings = json.loads(settings_path.read_text())
+        settings["portals"]["MUSE1496"] = {
+            "slug": "new-review", "name": "Museum of Natural Sciences", "city": "Saskatoon",
+            "type": "guide", "url": "https://example.org/collections/",
+            "checked": "2026-11-30", "summary": "Collection notes for researchers.",
+        }
+        settings_path.write_text(json.dumps(settings))
+        build(self.root)
+        dist = self.root / "dist"
+        self.assertIn("Museum of Natural Sciences collection guide", (dist / "institutions/new-review/index.html").read_text())
+        self.assertIn("institutions/new-review/", (dist / "sitemap.xml").read_text())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

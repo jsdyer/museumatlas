@@ -1,0 +1,149 @@
+{
+  "pageSize": 9,
+  "featured": ["MUSE1321", "MUSE0575", "MUSE1570"],
+  "portals": {
+    "MUSE1321": {
+      "slug": "pier-21",
+      "name": "Canadian Museum of Immigration at Pier 21",
+      "city": "Halifax",
+      "type": "catalogue",
+      "url": "https://5104.sydneyplus.com/final/portal.aspx",
+      "source": "https://pier21.ca/",
+      "summary": "Search the museum’s immigration collection for oral histories, stories, photographs and documents. Start with a person, place or year associated with a family’s arrival.",
+      "checked": "2026-11-30"
+    },
+    "MUSE0575": {
+      "slug": "royal-bc-museum",
+      "name": "Royal BC Museum",
+      "city": "Victoria",
+      "type": "catalogue",
+      "url": "https://collections.royalbcmuseum.bc.ca/",
+      "source": "https://search-collections.royalbcmuseum.bc.ca/",
+      "summary": "Search records from the museum’s human and natural history collections. For genealogy and archival material, use the separate BC Archives searches on the museum’s collection directory.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1570": {
+      "slug": "prince-of-wales-northern-heritage-centre",
+      "name": "Prince of Wales Northern Heritage Centre",
+      "city": "Yellowknife",
+      "type": "catalogue",
+      "url": "https://collections.pwnhc.ca/Mhomed.aspx?dir=HUMANITIES",
+      "source": "https://www.pwnhc.ca/en/collections",
+      "summary": "Explore the centre’s museum art collection in the Northwest Territories. The centre also publishes a separate showcase of selected objects and links to the NWT Archives.",
+      "checked": "2026-11-30"
+    },
+    "MUSE0670": {
+      "slug": "pei-museum-and-heritage-foundation",
+      "name": "PEI Museum and Heritage Foundation",
+      "city": "Charlottetown",
+      "type": "guide",
+      "url": "https://www.peimuseum.ca/collections/online-collections",
+      "summary": "Start at the foundation’s guide to its online artifact collections. It explains how to search by material, date and description and links to the collection database.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1777": {
+      "slug": "galt-museum-and-archives",
+      "name": "Galt Museum & Archives",
+      "city": "Lethbridge",
+      "type": "catalogue",
+      "url": "https://collections.galtmuseum.com/",
+      "summary": "Browse artifacts, photographs and archives documenting Lethbridge and southwestern Alberta. Use the collections search to find a place, object or photograph.",
+      "checked": "2026-11-30"
+    },
+    "MUSE0024": {
+      "slug": "canadian-museum-of-history",
+      "name": "Canadian Museum of History",
+      "city": "Gatineau",
+      "type": "catalogue",
+      "url": "https://www.historymuseum.ca/collections/advanced-search",
+      "summary": "Search the museum’s objects and archival collections. The advanced search can narrow records by collection, department or place.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1313": {
+      "slug": "mccord-stewart-museum",
+      "name": "McCord Stewart Museum",
+      "city": "Montréal",
+      "type": "catalogue",
+      "url": "https://collections.musee-mccord-stewart.ca/collections",
+      "source": "https://www.musee-mccord-stewart.ca/en/collections/",
+      "summary": "Explore the museum’s photographs, clothing and other records of social history. Start with a collection or search by keyword across the catalogue.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1323": {
+      "slug": "mac-montreal",
+      "name": "Musée d’art contemporain de Montréal",
+      "city": "Montréal",
+      "type": "catalogue",
+      "url": "https://macrepertoire.macm.org/",
+      "source": "https://macm.org/en/collection-new/",
+      "summary": "Browse MACrépertoire for works, artists, exhibitions and publications. Its collection interface is in French.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1330": {
+      "slug": "royal-ontario-museum",
+      "name": "Royal Ontario Museum",
+      "city": "Toronto",
+      "type": "catalogue",
+      "url": "https://collections.rom.on.ca/",
+      "source": "https://www.rom.on.ca/collections-research/research",
+      "summary": "Search the ROM’s digitized art, culture and natural history objects. Browse a collection group or open advanced search for a more specific object query.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1305": {
+      "slug": "western-development-museum",
+      "name": "Western Development Museum",
+      "city": "Saskatoon",
+      "type": "guide",
+      "url": "https://wdm.ca/discover/collections/",
+      "summary": "Use the museum’s collections guide to reach its Saskatchewan artifact and library catalogue. The museum has locations in Moose Jaw, North Battleford, Saskatoon and Yorkton.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1316": {
+      "slug": "beaverbrook-art-gallery",
+      "name": "Beaverbrook Art Gallery",
+      "city": "Fredericton",
+      "type": "guide",
+      "url": "https://beaverbrookartgallery.org/collection/",
+      "summary": "Explore the gallery’s collection guide and look for Search the Collection to browse artwork records. The gallery highlights historic and contemporary art from New Brunswick, Canada and abroad.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1306": {
+      "slug": "manitoba-museum",
+      "name": "Manitoba Museum",
+      "city": "Winnipeg",
+      "type": "guide",
+      "url": "https://manitobamuseum.ca/collections-research/collections/",
+      "summary": "Find an overview of the museum’s human and natural history holdings, links to its collections teams and information on requesting research access.",
+      "checked": "2026-11-30"
+    },
+    "MUSE0099": {
+      "slug": "dawson-city-museum",
+      "name": "Dawson City Museum",
+      "city": "Dawson City",
+      "type": "browse",
+      "url": "https://dawsonmuseum.ca/collections/all",
+      "source": "https://dawsonmuseum.ca/pages/archives",
+      "summary": "Browse digitized photographs of Tr’ondëk/Klondike history in the museum’s photo store. The museum explains access to original archival material on its archives page.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1166": {
+      "slug": "nunatta-sunakkutaangit-museum",
+      "name": "Nunatta Sunakkutaangit Museum",
+      "city": "Iqaluit",
+      "type": "browse",
+      "url": "https://www.nunattasunakkutaangit.ca/exhibitions",
+      "source": "https://www.nunattasunakkutaangit.ca/home",
+      "summary": "Browse the museum’s current and past exhibition pages for examples of Inuit art and community history. For details on its permanent holdings, see the museum’s visitor information.",
+      "checked": "2026-11-30"
+    },
+    "MUSE1310": {
+      "slug": "the-rooms",
+      "name": "The Rooms",
+      "city": "St. John’s",
+      "type": "guide",
+      "url": "https://therooms.ca/collections-records-and-research",
+      "summary": "The Rooms’ collections and research guide leads to separate searches for its provincial art collection and archive descriptions, alongside specialized archives databases.",
+      "checked": "2026-11-30"
+    }
+  }
+}

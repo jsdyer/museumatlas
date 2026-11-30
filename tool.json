@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "museumatlas",
+  "title": "Museum Atlas",
+  "description": "Find Canadian museums and heritage collections by province, subject or online access.",
+  "category": "places",
+  "tags": ["Canada", "museums", "heritage", "collections", "archives", "art"],
+  "icon": "library-big",
+  "url": "/museumatlas/",
+  "source": "https://github.com/jsdyer/museumatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
-  }
+    "mode": "snapshot",
+    "detail": "CHIN’s 2022–23 museum survey with independently checked links to selected museum collections.",
+    "probes": [
+      {"label": "CHIN survey observations", "url": "https://coolcode.ca/museumatlas/data/status.json", "path": ["observed_from"], "end_path": ["observed_through"], "count_at": {"path": ["institutions"], "unit": "institutions"}}
+    ]
+  },
+  "result_directory": {
+    "path": "collections/",
+    "title": "Canadian museum collections by province and territory",
+    "additional_paths": ["institutions/"]
+  },
+  "dataset": {"title": "Canadian museum and heritage institution survey", "file": "data/survey.json", "format": "JSON", "section": "sources"}
 }

@@ -2,39 +2,90 @@
 <html lang="en-CA">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b40">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <meta name="referrer" content="no-referrer">
+  <title>Canadian museums and online collections directory · CoolCode</title>
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+  <script type="module" src="{{ASSET_PREFIX}}{{APP_SCRIPT}}"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  <a class="skip" href="#search-form">Skip to museum search</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://coolcode.ca/">CoolCode.ca</a>
+      <nav aria-label="Museum Atlas">
+        <a href="./collections/">Browse by region</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="project-name">{{TITLE}}</p>
+          <h1 id="heading">Canadian museums and online collections</h1>
+          <p class="intro">Search by museum, province or subject. Follow collection links to find art, photographs, stories and artifacts.</p>
+          {{COMMITMENTS}}
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Institutions in the CHIN survey</dt><dd>{{TOTAL}}</dd></div>
+          <div><dt>Reviewed collection links</dt><dd>{{REVIEWED}}</dd></div>
+          <div><dt>Survey observations</dt><dd>{{SURVEY_YEARS}}</dd></div>
+        </dl>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
     </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <div class="wrap directory">
+      <section aria-labelledby="search-heading">
+        <h2 id="search-heading">Find a museum</h2>
+        <form id="search-form" role="search" data-source="{{DIRECTORY_JSON}}">
+          <label for="search">Museum name, city or subject</label>
+          <div class="search-row">
+            <input type="search" id="search" name="q" maxlength="120" placeholder="Try Pier 21, Iqaluit or natural sciences" autocomplete="off" aria-describedby="city-help">
+            <button type="submit">Search</button>
+          </div>
+          <p id="city-help" class="form-note">City names are available for institutions with reviewed links. Search runs in this browser.</p>
+          <div class="filters">
+            <label for="region">Province or territory<select id="region" name="region"><option value="">All provinces and territories</option>{{REGION_OPTIONS}}</select></label>
+            <label for="discipline">Collection subject<select id="discipline" name="discipline"><option value="">All subjects</option>{{DISCIPLINE_OPTIONS}}</select></label>
+            <label for="access">Online access<select id="access" name="access">
+              <option value="">All records</option>
+              <option value="reviewed">Reviewed collection links</option>
+              <option value="catalogue">Reviewed searchable catalogues</option>
+              <option value="survey-searchable">Searchable in the CHIN survey</option>
+            </select></label>
+          </div>
+        </form>
+        <noscript><p>Turn on JavaScript to filter the full directory, or <a href="./collections/">browse regional pages</a>.</p></noscript>
+        <div class="result-bar">
+          <p id="status" role="status">Showing reviewed examples from the survey.</p>
+          <button id="reset" class="quiet" type="button" hidden>Clear filters</button>
+        </div>
+        <div id="results" class="results">{{DEFAULT_CARDS}}</div>
+        <button id="more" class="quiet" type="button" hidden>Show more museums</button>
+      </section>
+      <aside class="sidebar" aria-label="Browse and interpret the directory">
+        <h2>Browse by region</h2>
+        <ul class="region-list">{{REGION_LINKS}}</ul>
+        <p class="muted">Counts show institutions included in the survey.</p>
+        <h2>How to read the results</h2>
+        <p>Open a card’s CHIN survey details to see what researchers found on that institution’s website and when. The links we reviewed may point to a searchable catalogue, online exhibits or a guide to the holdings.</p>
+      </aside>
+      <section id="sources" class="source-panel" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">About the data</h2>
+        {{SOURCE_TEXT}}
+        <p><a href="./data/survey.json">Download the adapted CHIN snapshot (JSON)</a></p>
+        <p class="related">Related on CoolCode <a href="https://coolcode.ca/arttimeline/">Art Timeline</a> <a href="https://coolcode.ca/publicartatlas/">Public Art Atlas</a> <a href="https://coolcode.ca/forgottenplaces/local-history/">Forgotten Places</a> <a href="https://coolcode.ca/field-notes/">Field Notes</a></p>
+      </section>
+    </div>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer class="wrap footer">
+    <span>{{TITLE}} · Independent Canadian heritage directory</span>
+    <a href="{{SOURCE_URL}}">Source code and refresh instructions</a>
+    {{ISSUE_LINK}}
+  </footer>
 </body>
 </html>
