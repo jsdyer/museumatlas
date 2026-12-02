@@ -10,7 +10,7 @@ export function prepareRecords(data) {
   const rank = new Map(data.featured.map((id, index) => [id, index]));
   return data.records.map(record => ({
     ...record,
-    search: normalize([record.name, record.portal?.name, record.portal?.city, record.id,
+    search: normalize([record.name, record.portal?.name, record.portal?.city, record.portal?.summary, record.id,
       record.region, data.regions[record.region].name,
       ...record.disciplines.map(code => data.disciplines[code])].join(' ')),
   })).sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity)

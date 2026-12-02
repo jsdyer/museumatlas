@@ -3,7 +3,7 @@
 [Museum Atlas](https://coolcode.ca/museumatlas/) is a searchable directory of Canadian museums, galleries and other heritage institutions. Browse the CHIN survey by province or territory, search by institution or subject, and open selected collection links. Searches run in the browser using a bundled snapshot.
 
 <!-- coolcode:guide -->
-Search Pier 21 for the museum’s immigration collection, or choose a province or territory and filter for reviewed collection links. The CHIN survey details show what researchers observed in 2022–23, so use the separately reviewed links to explore what is online today.
+Browse the [museum subject guides](https://coolcode.ca/museumatlas/subjects/) to compare regional coverage, download the regional counts or open the underlying museum records. Try a search for Maud Lewis or Pier 21 to find a reviewed collection. The CHIN survey details show what researchers observed in 2022–23, so use the separately reviewed links to explore what is online today.
 <!-- /coolcode:guide -->
 
 ## Sources
@@ -16,6 +16,8 @@ Search Pier 21 for the museum’s immigration collection, or choose a province o
 ## Expand or customize
 
 To add a collection link, find the institution's `MUSE` ID in `web/data/survey.json`. Add an entry under `portals` in `web/settings.json` with a permanent lowercase `slug`, display `name`, `city`, `type`, verified HTTPS `url`, short `summary` and ISO `checked` date. `type` accepts `catalogue`, `browse` or `guide`. An optional `source` links to an institutional page that confirms the destination. Each entry produces a readable institution page and appears in its regional summary and the project sitemap. Put IDs in `featured` to change the first results. `pageSize` controls the number initially visible and added on each Show more click.
+
+The offline build groups the survey’s discipline codes by region for the subject pages and CSV. Each institution counts once per assigned discipline. Rows with no discipline stay in the main directory. The searchable-website count uses CHIN’s sample and collection classifications at observation, while reviewed links describe the separately checked destinations.
 
 Update the survey manually when CHIN releases a new named CSV. Check the official catalogue and adjust the resource reference in `scripts/refresh.py` if needed. The importer validates identifiers, classifications, geography and dates before replacing the snapshot. Keep old commits as the history of previous captures.
 

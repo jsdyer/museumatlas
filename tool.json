@@ -1,7 +1,7 @@
 {
   "id": "museumatlas",
   "title": "Museum Atlas",
-  "description": "Find Canadian museums and heritage collections by province, subject or online access.",
+  "description": "Compare Canadian museum collections by subject across provinces and territories, and find the museum’s own collection links.",
   "category": "places",
   "tags": ["Canada", "museums", "heritage", "collections", "archives", "art"],
   "icon": "library-big",
@@ -19,7 +19,7 @@
   "result_directory": {
     "path": "collections/",
     "title": "Canadian museum collections by province and territory",
-    "additional_paths": ["institutions/"]
+    "additional_paths": ["institutions/", "subjects/"]
   },
   "dataset": {"title": "Canadian museum and heritage institution survey", "file": "data/survey.json", "format": "JSON", "section": "sources"}
 }

@@ -1,5 +1,6 @@
 """Build Museum Atlas search data and readable collection pages from one snapshot."""
 from collections import Counter
+import csv
 from datetime import date
 import hashlib
 from html import escape
@@ -108,21 +109,81 @@ def static_page(title, description, content, path, tool, prefix):
 <meta name="referrer" content="no-referrer"><link rel="canonical" href="{escape(canonical, quote=True)}">
 <link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="{escape(tool['id'], quote=True)}"><header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav aria-label="Museum Atlas"><a href="{prefix}">Museum Atlas</a><a href="{prefix}collections/">All regions</a></nav>
+<a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav aria-label="Museum Atlas"><a href="{prefix}">Museum Atlas</a><a href="{prefix}collections/">All regions</a><a href="{prefix}subjects/">Subjects</a></nav>
 </div></header><main class="wrap readable">{content}</main>
 <footer class="wrap footer"><a href="{escape(tool['source'], quote=True)}">Source code and data</a>
 <a href="{prefix}#sources">How to read the survey</a></footer></body></html>'''
 
 
-def write_subpages(stage, data, tool, counts):
+def write_subjects(stage, data, write, years):
+    records = data['records']
+    overview = []
+    export_path = 'data/museum-subjects-by-region.csv'
+    with (stage / export_path).open('w', encoding='utf-8', newline='') as output:
+        csv_rows = csv.writer(output)
+        csv_rows.writerow(['subject', 'region', 'surveyed_institutions', 'searchable_in_survey',
+                           'reviewed_collection_links', 'observations_from', 'observations_through'])
+        for code, subject in data['disciplines'].items():
+            members = [r for r in records if code in r['disciplines']]
+            if not members:
+                continue
+            path = slug(subject)
+            overview.append(f'<li><a href="{path}/">{escape(subject)}</a><span>{len(members):,}</span></li>')
+            rows = []
+            for region, details in data['regions'].items():
+                regional = [r for r in members if r['region'] == region]
+                searchable = sum(r['surveyType'] in SEARCHABLE for r in regional)
+                reviewed = sum('portal' in r for r in regional)
+                dates = [r['observed'] for r in regional]
+                csv_rows.writerow([subject, details['name'], len(regional), searchable, reviewed,
+                                   min(dates, default=''), max(dates, default='')])
+                name = escape(details['name'])
+                if regional:
+                    query = escape(urlencode({'discipline': code, 'region': region}), quote=True)
+                    name = f'<a href="../../?{query}#search-form">{name}</a>'
+                rows.append(f'<tr><th scope="row">{name}</th><td>{len(regional):,}</td>'
+                            f'<td>{searchable:,}</td><td>{reviewed:,}</td></tr>')
+            cards = ''.join(record_card(r, data, '../../') for r in members if 'portal' in r)
+            examples = f'<h2>Reviewed collection links</h2><div class="results">{cards}</div>' if cards else ''
+            title = f'{subject} collections in Canadian museums by province'
+            write(f'subjects/{path}/', title,
+                  f'Compare {len(members):,} surveyed institutions tagged for {subject.lower()} by province or territory and open the matching records.',
+                  f'''<p class="project-name">Museum Atlas · <a href="../">All subjects</a></p>
+                  <h1>{escape(subject)} collections in Canadian museums</h1>
+                  <p>CHIN recorded {len(members):,} institutions with this subject during its {years} survey.
+                  Select a province or territory to see the institutions behind its count.</p>{COMMITMENTS}
+                  <table class="subject-counts"><caption>Institutions tagged for {escape(subject.lower())}</caption>
+                  <thead><tr><th scope="col">Province or territory</th><th scope="col">Surveyed</th>
+                  <th scope="col">Searchable in survey</th><th scope="col">Reviewed links</th></tr></thead>
+                  <tbody>{''.join(rows)}</tbody></table>
+                  <p>“Searchable in survey” counts institutions where CHIN found a searchable sample or collection
+                  on the museum’s website. A reviewed link leads to a catalogue, exhibit or guide checked by Museum Atlas.</p>
+                  <p><a href="../../?discipline={code}#search-form">Search all matching institutions</a>
+                  · <a href="../../{export_path}" download>Download counts for every subject (CSV)</a></p>
+                  {examples}<h2>Source and coverage</h2>{source_text(data)}''', '../../')
+    tagged = sum(bool(r['disciplines']) for r in records)
+    write('subjects/', 'Canadian museum collections by subject and province',
+          'Find museums by collection subject and compare regional survey coverage for archaeology, fine arts, military history, natural sciences and other disciplines.',
+          f'''<p class="project-name">Museum Atlas</p><h1>Canadian museum collections by subject</h1>
+          <p>Choose a subject to compare provinces and territories, then open the museums in a region.
+          CHIN assigned one or more subjects to {tagged:,} of the {len(records):,} surveyed institutions in {years}.</p>{COMMITMENTS}
+          <h2>Collection subjects</h2><ul class="region-list">{''.join(overview)}</ul>
+          <p>Counts represent institutions. A museum covering fine arts and history appears under both subjects.
+          Records without a subject remain in the <a href="../">full directory</a>.</p>
+          <p><a href="../{export_path}" download>Download subject counts by province and territory (CSV)</a></p>
+          <h2>Source and coverage</h2>{source_text(data)}''', '../')
+
+
+def write_subpages(stage, data, tool, counts, years):
     paths = ['']
 
     def write(path, title, description, body, prefix):
         folder = stage / path
-        folder.mkdir(parents=True)
+        folder.mkdir(parents=True, exist_ok=True)
         (folder / 'index.html').write_text(static_page(title, description, body, path, tool, prefix), encoding='utf-8')
         paths.append(path)
 
+    write_subjects(stage, data, write, years)
     reviewed = [record for record in data['records'] if 'portal' in record]
     institution_links = ''.join(f'<li><a href="../institutions/{r["portal"]["slug"]}/">{escape(r["portal"]["name"])}</a> · {escape(REGIONS[r["region"]])}</li>' for r in reviewed)
     write('collections/', 'Canadian museum collections by province and territory',
@@ -207,7 +268,7 @@ def build_collection(web, stage, tool, template):
               'DIRECTORY_JSON': './' + dataset_file, 'APP_SCRIPT': script_file}
     for token, value in values.items():
         template = template.replace('{{' + token + '}}', value)
-    write_subpages(stage, data, tool, counts)
+    write_subpages(stage, data, tool, counts, years)
     snapshot_url = 'https://coolcode.ca' + tool['url'] + 'data/survey.json'
     source = data['source']
     structured = {'@type': 'Dataset', '@id': snapshot_url + '#dataset',

@@ -63,6 +63,18 @@ def main():
                     assert page.get_by_role('searchbox').bounding_box()['y'] < 844
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.screenshot(path=str(screenshots / 'mobile.png'))
+                page.get_by_role('link', name='Browse by subject', exact=True).click()
+                page.get_by_role('link', name='Fine arts', exact=True).click()
+                expect(page.get_by_role('table')).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.get_by_role('link', name='Saskatchewan', exact=True).click()
+                expect(page.locator('#discipline')).to_have_value('D')
+                expect(page.locator('#region')).to_have_value('SK')
+                expect(page.locator('#results')).to_contain_text('Remai Modern')
+                page.get_by_role('button', name='Clear filters').click()
+                page.get_by_role('searchbox').fill('Maud Lewis')
+                page.get_by_role('button', name='Search', exact=True).click()
+                expect(page.locator('#results')).to_contain_text('Art Gallery of Nova Scotia')
                 assert not errors, errors
                 browser.close()
         finally:

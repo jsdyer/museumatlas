@@ -144,6 +144,64 @@
       "url": "https://therooms.ca/collections-records-and-research",
       "summary": "The Rooms’ collections and research guide leads to separate searches for its provincial art collection and archive descriptions, alongside specialized archives databases.",
       "checked": "2026-11-30"
+    },
+    "MUSE1290": {
+      "slug": "art-gallery-of-nova-scotia",
+      "name": "Art Gallery of Nova Scotia",
+      "city": "Halifax",
+      "type": "catalogue",
+      "url": "https://collections.artgalleryofnovascotia.ca/Argusnet/Argus_ArtGalleryNovaScotia/portal.aspx?lang=en-US",
+      "source": "https://agns.ca/experience/collections/",
+      "summary": "Look up Maud Lewis or another artist in the gallery’s permanent and study collections. The catalogue also lets you browse by collection and share a search.",
+      "checked": "2026-12-01"
+    },
+    "MUSE1167": {
+      "slug": "remai-modern",
+      "name": "Remai Modern",
+      "city": "Saskatoon",
+      "type": "catalogue",
+      "url": "https://collections.remaimodern.org/collections",
+      "source": "https://remaimodern.org/art-artists/the-collection/",
+      "summary": "Explore the Saskatoon gallery’s holdings, including works from the Mendel Art Gallery and Pablo Picasso’s linocuts. The eMuseum catalogue groups works into browsable collections.",
+      "checked": "2026-12-01"
+    },
+    "MUSE0530": {
+      "slug": "winnipeg-art-gallery-qaumajuq",
+      "name": "Winnipeg Art Gallery–Qaumajuq",
+      "city": "Winnipeg",
+      "type": "guide",
+      "url": "https://www.wag.ca/art/collections/",
+      "summary": "Read the gallery’s introductions to Inuit, Canadian, Indigenous and European art. Its Indigenous art guide describes carvings, prints, drawings and textiles by Inuit artists.",
+      "checked": "2026-12-01"
+    },
+    "MUSE1329": {
+      "slug": "canadian-museum-of-nature",
+      "name": "Canadian Museum of Nature",
+      "city": "Ottawa",
+      "type": "guide",
+      "url": "https://nature.ca/en/our-science/collections/online-collection-data/",
+      "summary": "Find botany, zoology and palaeobiology records through GBIF. The museum also links to a separate database for algae and diatoms and explains how to request mineralogy data.",
+      "checked": "2026-12-01"
+    },
+    "MUSE1576": {
+      "slug": "canadian-war-museum",
+      "name": "Canadian War Museum",
+      "city": "Ottawa",
+      "type": "catalogue",
+      "url": "https://www.warmuseum.ca/collections/",
+      "source": "https://www.warmuseum.ca/research-and-collections/military-history-research-centre/online-search-tools",
+      "summary": "Search artifacts, photographs and archival material about Canadian military history. The research centre lists wartime newspaper clippings and medals in separate searches.",
+      "checked": "2026-12-01"
+    },
+    "MUSE1228": {
+      "slug": "yukon-beringia-interpretive-centre",
+      "name": "Yukon Beringia Interpretive Centre",
+      "city": "Whitehorse",
+      "type": "browse",
+      "url": "https://beringia.com/exhibits/ice-age-animals",
+      "source": "https://yukon.ca/en/arts-and-culture/heritage/find-heritage-research-and-publications",
+      "summary": "Browse illustrated accounts of Yukon ice age animals, including the woolly mammoth and scimitar cat. Follow a species to read about its habitat and the fossil evidence.",
+      "checked": "2026-12-01"
     }
   }
 }

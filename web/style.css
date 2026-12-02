@@ -109,3 +109,12 @@ button:hover { background: var(--deep); }
   .hero-facts dt { font-size: 0.8rem; }
   .readable dl div { grid-template-columns: 1fr; gap: 0.1rem; }
 }
+.subject-counts { width: 100%; border-collapse: collapse; margin-block: 1.3rem 0.8rem; font-variant-numeric: tabular-nums; }
+.subject-counts caption { text-align: left; font-weight: 650; margin-bottom: 0.45rem; }
+.subject-counts td, .subject-counts th { text-align: right; padding: 0.42rem; border-bottom: 1px solid var(--edge); }
+.subject-counts th:first-child { text-align: left; }
+@media (max-width: 520px) {
+  .subject-counts { font-size: 0.86rem; table-layout: fixed; overflow-wrap: anywhere; }
+  .subject-counts th:first-child { width: 34%; }
+  .subject-counts td, .subject-counts th { padding: 0.3rem; }
+}
