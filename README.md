@@ -3,8 +3,10 @@
 [Museum Atlas](https://coolcode.ca/museumatlas/) is a searchable directory of Canadian museums, galleries and other heritage institutions. Browse the CHIN survey by province or territory, search by institution or subject, and open selected collection links. Searches run in the browser using a bundled snapshot.
 
 <!-- coolcode:guide -->
-Browse the [museum subject guides](https://coolcode.ca/museumatlas/subjects/) to compare regional coverage, download the regional counts or open the underlying museum records. Try a search for Maud Lewis or Pier 21 to find a reviewed collection. The CHIN survey details show what researchers observed in 2022–23, so use the separately reviewed links to explore what is online today.
+Browse the museum subject guides to compare regional coverage, download the regional counts or open the underlying museum records. Try a search for Maud Lewis or Pier 21 to find a reviewed collection. The CHIN survey details show what researchers observed in 2022–23, so use the separately reviewed links to explore what is online today.
 <!-- /coolcode:guide -->
+
+[Compare museum subjects by province and territory](https://coolcode.ca/museumatlas/subjects/).
 
 ## Sources
 
